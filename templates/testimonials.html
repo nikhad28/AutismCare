@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - AutismCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-deep: #0A1F44;
+            --primary-dark: #12315E;
+            --primary: #1A4B8C;
+            --primary-light: #2E6AB3;
+            --accent: #4A90E2;
+            --accent-light: #7CB0F2;
+            --bg-deep: #0A1A2F;
+            --bg-dark: #0F2440;
+            --bg-medium: #1A3150;
+            --bg-card: #1F3A60;
+            --bg-sidebar: #0F1A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E0ECFF;
+            --text-soft: #B8D0F0;
+            --border-light: #2A4A7A;
+            --shadow-sm: 0 5px 20px rgba(0, 20, 50, 0.3);
+            --shadow-md: 0 10px 30px rgba(0, 20, 50, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 20, 50, 0.5);
+            --gradient-primary: linear-gradient(135deg, #0A1F44, #1A4B8C, #2E6AB3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - same as home.html */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 2px solid var(--border-light);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            font-size: 5rem;
+            color: var(--accent-light);
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            background: var(--bg-medium);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .logout-btn .menu-item {
+            color: #FF6B6B;
+        }
+
+        .logout-btn .menu-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .testimonials-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .testimonials-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .testimonials-header p {
+            color: var(--text-soft);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cardFadeUp 1s ease-out forwards;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.3s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes cardFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(74, 144, 226, 0.3);
+            border-color: var(--accent);
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-soft);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: white;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .testimonial-role {
+            color: var(--accent-light);
+            font-size: 0.95rem;
+        }
+
+        /* Research Papers Section */
+        .research-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .research-section h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .research-card {
+            background: var(--bg-medium);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+        }
+
+        .research-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.25);
+        }
+
+        .research-card h3 {
+            color: var(--accent-light);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .research-card p {
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .research-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .research-link:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .resources-section h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .resource-card {
+            background: var(--bg-medium);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 700px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.25);
+        }
+
+        .resource-card h3 {
+            color: var(--accent-light);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .resource-card p {
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .resource-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .resource-link:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 60px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+            transform: translateX(-8px);
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: relative; 
+                border-right: none; 
+                border-bottom: 2px solid var(--border-light);
+            }
+            .main-content { margin-left: 0; padding: 30px 20px; }
+            .testimonials-grid, .research-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-name">{{ user.username }}</div>
+                <div class="profile-email">{{ user.email }}</div>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="{{ url_for('home') }}" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{{ url_for('profile') }}" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{{ url_for('faqs') }}" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>FAQs</span>
+                </a>
+                <a href="{{ url_for('blog') }}" class="menu-item">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="{{ url_for('recommendations') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="{{ url_for('testimonials') }}" class="menu-item active">
+                    <i class="fas fa-star"></i>
+                    <span>Testimonials</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="menu-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+                <a href="{{ url_for('chatbot') }}" class="menu-item">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbot</span>
+                </a>
+            </div>
+
+            <div class="logout-btn">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="testimonials-container">
+                <div class="testimonials-header">
+                    <h1>What People Are Saying</h1>
+                    <p>Hear real stories from families, individuals, and professionals who have used AutismCare</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "This screening tool gave us clarity when we were confused. The recommendations helped us start early intervention — our son is making great progress now."
+                        </p>
+                        <div class="testimonial-author">Priya Sharma</div>
+                        <div class="testimonial-role">Mother of 5-year-old</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "As an adult who was diagnosed late, this platform helped me understand myself better. The resources are genuine and supportive."
+                        </p>
+                        <div class="testimonial-author">Rahul Mehta</div>
+                        <div class="testimonial-role">Adult diagnosed at 28</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "I recommend this to all my patients. It's user-friendly, accurate, and connects families to real help."
+                        </p>
+                        <div class="testimonial-author">Dr. Anjali Patel</div>
+                        <div class="testimonial-role">Developmental Pediatrician</div>
+                    </div>
+                </div>
+
+                <!-- Research Papers Section -->
+                <div class="research-section">
+                    <h2>Research Papers on Autism</h2>
+                    <div class="research-grid">
+                        <div class="research-card">
+                            <h3>Early Behavioral Signs of Autism Spectrum Disorder</h3>
+                            <p>A study on identifying early signs in infants and toddlers, published in JAMA Pediatrics.</p>
+                            <a href="https://jamanetwork.com/journals/jamapediatrics/fullarticle/2775443" 
+                               target="_blank" class="research-link">
+                                Read Paper <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+
+                        <div class="research-card">
+                            <h3>Machine Learning Approaches for Autism Diagnosis</h3>
+                            <p>Explores AI models for ASD detection using behavioral data, from Nature Scientific Reports.</p>
+                            <a href="https://www.nature.com/articles/s41598-021-94369-z" 
+                               target="_blank" class="research-link">
+                                Read Paper <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+
+                        <div class="research-card">
+                            <h3>Genetic Factors in Autism Spectrum Disorder</h3>
+                            <p>A review of genetic contributions to ASD, published in Frontiers in Psychiatry.</p>
+                            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7377295/" 
+                               target="_blank" class="research-link">
+                                Read Paper <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+
+                        <div class="research-card">
+                            <h3>Outcomes of Early Intervention in Autism</h3>
+                            <p>Long-term effects of early therapy, from Cell Reports Medicine.</p>
+                            <a href="https://www.sciencedirect.com/science/article/pii/S0896627319309086" 
+                               target="_blank" class="research-link">
+                                Read Paper <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Helpful Websites / Resources -->
+                <div class="resources-section">
+                    <h2>Helpful Resources & Websites</h2>
+
+                    <div class="resource-card">
+                        <h3>CDC — Learn the Signs. Act Early.</h3>
+                        <p>Free milestone checklists, videos, and tools to track your child's development.</p>
+                        <a href="https://www.cdc.gov/ncbddd/actearly/index.html" 
+                           target="_blank" class="resource-link">
+                            Visit CDC Act Early <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>Autism Speaks</h3>
+                        <p>Toolkits, support resources, community forums, and research updates for families.</p>
+                        <a href="https://www.autismspeaks.org/" 
+                           target="_blank" class="resource-link">
+                            Visit Autism Speaks <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>National Autistic Society (UK)</h3>
+                        <p>Excellent guides on diagnosis, education, employment, and daily living strategies.</p>
+                        <a href="https://www.autism.org.uk/" 
+                           target="_blank" class="resource-link">
+                            Visit National Autistic Society <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>Autistic Self Advocacy Network (ASAN)</h3>
+                        <p>Resources created by autistic people for autistic people — focuses on rights and self-advocacy.</p>
+                        <a href="https://autisticadvocacy.org/" 
+                           target="_blank" class="resource-link">
+                            Visit ASAN <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 60px;">
+                    <a href="{{ url_for('home') }}" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Results - AutismCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0A1F44 0%, #1A4B8C 100%);
+            color: #e0ecff;
+            min-height: 100vh;
+            padding: 30px 15px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(15, 36, 64, 0.94);
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.65);
+            border: 1px solid rgba(100, 168, 255, 0.18);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInPage 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInPage {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: slideUp 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 2.9rem;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff, #a5d8ff, #64a8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .badge {
+            background: rgba(100, 168, 255, 0.12);
+            border: 1px solid rgba(100, 168, 255, 0.35);
+            padding: 9px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+
+        .result-card {
+            background: rgba(26, 49, 80, 0.75);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid rgba(42, 74, 122, 0.45);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: cardReveal 1s ease-out forwards;
+        }
+
+        .result-card:nth-child(1) { animation-delay: 0.4s; }
+        .result-card:nth-child(2) { animation-delay: 0.6s; }
+        .result-card:nth-child(3) { animation-delay: 0.8s; }
+
+        @keyframes cardReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #64a8ff;
+            box-shadow: 0 18px 40px rgba(100, 168, 255, 0.28);
+        }
+
+        .result-label {
+            font-size: 1rem;
+            color: #a8c0e0;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .result-value {
+            font-size: 3.1rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .result-unit {
+            color: #a5d8ff;
+            font-size: 1rem;
+            margin-top: 6px;
+        }
+
+        /* Circular Progress Bar for Risk Probability */
+        .risk-progress {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 40px auto;
+            opacity: 0;
+            animation: fadeInScale 1.5s ease-out 1s forwards;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1.8s ease-out;
+            stroke: #64a8ff;
+            stroke-width: 12;
+            fill: transparent;
+            stroke-linecap: round;
+        }
+
+        .progress-ring__background {
+            stroke: rgba(100, 168, 255, 0.15);
+            stroke-width: 12;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .progress-label {
+            text-align: center;
+            color: #a5d8ff;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Risk Level Card */
+        .risk-level {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-align: center;
+            padding: 32px 40px;
+            border-radius: 22px;
+            margin: 50px 0;
+            border: 3px solid;
+            box-shadow: 0 0 40px rgba(100, 168, 255, 0.2);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: riskReveal 1.5s ease-out 1.2s forwards;
+        }
+
+        @keyframes riskReveal {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .risk-low { border-color: #34c759; color: #34c759; background: rgba(52,199,89,0.07); }
+        .risk-moderate { border-color: #ffcc00; color: #ffcc00; background: rgba(255,204,0,0.07); }
+        .risk-high { border-color: #ff3b30; color: #ff3b30; background: rgba(255,59,48,0.07); }
+        .risk-very-high { border-color: #ff2d55; color: #ff2d55; background: rgba(255,45,85,0.07); }
+
+        /* Charts Section */
+        .charts-section {
+            margin: 70px 0;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 1.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .charts-section h2 {
+            text-align: center;
+            color: #a5d8ff;
+            font-size: 2rem;
+            margin-bottom: 45px;
+            font-weight: 700;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        .chart-card {
+            background: rgba(26, 49, 80, 0.78);
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid rgba(42, 74, 122, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: chartReveal 1s ease-out forwards;
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:nth-child(1) { animation-delay: 1.8s; }
+        .chart-card:nth-child(2) { animation-delay: 2.0s; }
+        .chart-card:nth-child(3) { animation-delay: 2.2s; }
+
+        @keyframes chartReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chart-card:hover {
+            border-color: #64a8ff;
+            box-shadow: 0 15px 40px rgba(100, 168, 255, 0.22);
+            transform: translateY(-5px);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 22px;
+            color: #a5d8ff;
+            font-size: 1.45rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+            background: rgba(15, 36, 64, 0.45);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 168, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+            margin: 70px 0 50px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 2.4s forwards;
+        }
+
+        .btn {
+            padding: 15px 38px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 240px;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 40px rgba(74, 144, 226, 0.45);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4a90e2, #64a8ff);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #64a8ff;
+            color: #a5d8ff;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(255, 193, 7, 0.07);
+            border-left: 6px solid #ffcc00;
+            padding: 26px;
+            border-radius: 14px;
+            margin-top: 60px;
+            color: #e0d4a8;
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 2.8s forwards;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            .header h1 { font-size: 2.3rem; }
+            .chart-container { height: auto; min-height: 300px; }
+            .action-buttons { flex-direction: column; }
+            .btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">
+                <i class="fas fa-{{ 'child' if age_group == 'child' else 'user-graduate' if age_group == 'teen' else 'user' }}"></i>
+                {{ age_group|upper }} SCREENING RESULTS
+            </span>
+            <h1>Your Screening Results</h1>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="result-label">Total Score</div>
+                <div class="result-value">{{ total_score|default(0) }}/40</div>
+                <div class="result-unit">out of 40 points</div>
+            </div>
+            
+            <div class="result-card">
+                <div class="result-label">Risk Probability</div>
+                <div class="result-value" id="prob-value">{{ "%.1f"|format(probability * 100) if probability is defined else "0.0" }}%</div>
+                <div class="result-unit">based on analysis</div>
+            </div>
+            
+            <div class="result-card">
+                <div class="result-label">Confidence</div>
+                <div class="result-value" id="conf-value">{{ "%.1f"|format(confidence * 100) if confidence is defined else "85.0" }}%</div>
+                <div class="result-unit">model certainty</div>
+            </div>
+        </div>
+
+        <!-- Circular Progress for Risk Probability -->
+        <div class="risk-progress">
+            <svg class="progress-ring" width="220" height="220">
+                <circle class="progress-ring__background" cx="110" cy="110" r="100"></circle>
+                <circle class="progress-ring__circle" cx="110" cy="110" r="100" 
+                        stroke-dasharray="628" stroke-dashoffset="628"></circle>
+            </svg>
+            <div class="progress-text" id="progress-text">0%</div>
+            <div class="progress-label">Risk Probability</div>
+        </div>
+
+        <!-- Risk Level -->
+        <div class="risk-level risk-{{ risk_level|default('LOW RISK')|lower|replace(' ', '-') }}">
+            <i class="fas fa-{% if 'LOW' in risk_level %}check-circle{% elif 'MODERATE' in risk_level %}exclamation-circle{% else %}exclamation-triangle{% endif %}"></i>
+            {{ risk_level|default('LOW RISK') }}
+        </div>
+
+        <!-- Explanation -->
+        {% if explanation %}
+        <div style="background: rgba(26,49,80,0.65); padding: 28px; border-radius: 18px; margin: 45px 0; border-left: 6px solid #64a8ff; opacity: 0; animation: fadeInUp 1.2s ease-out 1.4s forwards;">
+            <h3 style="color: #a5d8ff; margin-bottom: 18px;"><i class="fas fa-lightbulb"></i> Analysis Summary</h3>
+            <p style="color: #d0e0ff; line-height: 1.75; font-size: 1.05rem;">{{ explanation }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <h2><i class="fas fa-chart-line"></i> Visual Analysis</h2>
+            
+            <div class="charts-grid">
+                {% if visualizations %}
+                    {% if visualizations.bar_chart %}
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Answer Distribution</h3>
+                        <div class="chart-container">
+                            <img src="data:image/png;base64,{{ visualizations.bar_chart }}" alt="Bar Chart">
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if visualizations.pie_chart %}
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Response Distribution</h3>
+                        <div class="chart-container">
+                            <img src="data:image/png;base64,{{ visualizations.pie_chart }}" alt="Pie Chart">
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if visualizations.histogram %}
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Probability Distribution</h3>
+                        <div class="chart-container">
+                            <img src="data:image/png;base64,{{ visualizations.histogram }}" alt="Histogram">
+                        </div>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Visual Analysis</h3>
+                        <div class="chart-container" style="padding: 60px 20px; text-align: center;">
+                            <i class="fas fa-chart-pie" style="font-size: 4rem; color: #64a8ff; opacity: 0.5; margin-bottom: 20px;"></i>
+                            <p style="color: #a5d8ff; font-size: 1.2rem;">Charts are being generated...</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="{{ url_for('download_report', format='pdf', result_id=result_id) }}" class="btn btn-primary">
+                <i class="fas fa-file-pdf"></i> Download PDF Report
+            </a>
+            <a href="{{ url_for('download_report', format='word', result_id=result_id) }}" class="btn btn-secondary">
+                <i class="fas fa-file-word"></i> Download Word Report
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <strong>Important Notice:</strong><br>
+            This is a preliminary screening tool for informational purposes only. 
+            It is <strong>not</strong> a medical diagnosis. Please consult a qualified healthcare professional 
+            for proper clinical evaluation and diagnosis of Autism Spectrum Disorder.
+        </div>
+
+        <div style="text-align: center; margin-top: 45px;">
+            <a href="{{ url_for('screening', age_group=age_group) }}" style="color: #a5d8ff; text-decoration: none; font-weight: 500; font-size: 1.15rem;">
+                <i class="fas fa-redo"></i> Take Another Screening
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Circular Progress Animation for Risk Probability
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressValue = {{ probability * 100 if probability is defined else 0 }};
+            const circle = document.querySelector('.progress-ring__circle');
+            const text = document.getElementById('progress-text');
+            
+            if (circle && text) {
+                const radius = circle.r.baseVal.value;
+                const circumference = radius * 2 * Math.PI;
+                circle.style.strokeDasharray = `${circumference} ${circumference}`;
+                circle.style.strokeDashoffset = circumference;
+
+                let current = 0;
+                const target = progressValue;
+                const duration = 2200;
+                const step = target / (duration / 16);
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    const offset = circumference - (current / 100) * circumference;
+                    circle.style.strokeDashoffset = offset;
+                    text.innerText = Math.round(current) + '%';
+                }, 16);
+            }
+
+            // Number counting for other values
+            document.querySelectorAll('.result-value:not(#prob-value):not(#conf-value)').forEach(el => {
+                const text = el.innerText.trim().replace('%', '');
+                const target = parseFloat(text);
+                if (isNaN(target)) return;
+
+                let current = 0;
+                const step = target / 60;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.innerText = text.includes('%') ? target.toFixed(1) + '%' : target;
+                        clearInterval(timer);
+                    } else {
+                        el.innerText = text.includes('%') ? current.toFixed(1) + '%' : current.toFixed(1);
+                    }
+                }, 25);
+            });
+        });
+    </script>
+</body>
+</html>

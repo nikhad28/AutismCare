@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AutismCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-deep: #0A1F44;
+            --primary-dark: #12315E;
+            --primary: #1A4B8C;
+            --primary-light: #2E6AB3;
+            --accent: #4A90E2;
+            --accent-light: #7CB0F2;
+            --bg-deep: #0A1A2F;
+            --bg-dark: #0F2440;
+            --bg-medium: #1A3150;
+            --bg-card: #1F3A60;
+            --bg-sidebar: #0F1A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E0ECFF;
+            --text-soft: #B8D0F0;
+            --border-light: #2A4A7A;
+            --shadow-sm: 0 5px 20px rgba(0, 20, 50, 0.3);
+            --shadow-md: 0 10px 30px rgba(0, 20, 50, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 20, 50, 0.5);
+            --gradient-primary: linear-gradient(135deg, #0A1F44, #1A4B8C, #2E6AB3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Same as home.html */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 2px solid var(--border-light);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            font-size: 5rem;
+            color: var(--accent-light);
+            margin-bottom: 15px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            background: var(--bg-medium);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .logout-btn .menu-item {
+            color: #FF6B6B;
+        }
+
+        .logout-btn .menu-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .profile-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .profile-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: var(--text-soft);
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 14px 16px;
+            background: var(--bg-medium);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-update {
+            padding: 16px;
+            background: linear-gradient(135deg, #1A4B8C, #2E6AB3);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 20px;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.4);
+        }
+
+        .success-message,
+        .error-message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .error-message {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: relative; 
+                border-right: none; 
+                border-bottom: 2px solid var(--border-light);
+            }
+            .main-content { margin-left: 0; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar (same as home.html) -->
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-name">{{ user.username }}</div>
+                <div class="profile-email">{{ user.email }}</div>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="{{ url_for('home') }}" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{{ url_for('profile') }}" class="menu-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{{ url_for('faqs') }}" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>FAQs</span>
+                </a>
+                <a href="{{ url_for('blog') }}" class="menu-item">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="{{ url_for('recommendations') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="{{ url_for('testimonials') }}" class="menu-item">
+                    <i class="fas fa-star"></i>
+                    <span>Testimonials</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="menu-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+                <a href="{{ url_for('chatbot') }}" class="menu-item">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbot</span>
+                </a>
+            </div>
+
+            <div class="logout-btn">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h1>My Profile</h1>
+                    <p>Update your personal information below</p>
+                </div>
+
+                {% if success %}
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i> {{ success }}
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="profile-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" 
+                               value="{{ user.username }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (cannot be changed)</label>
+                        <input type="email" id="email" value="{{ user.email }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age_group">Age Group</label>
+                        <select id="age_group" name="age_group">
+                            <option value="">Select your age group</option>
+                            <option value="child" {% if user.age_group == 'child' %}selected{% endif %}>Child (1-12 years)</option>
+                            <option value="teen" {% if user.age_group == 'teen' %}selected{% endif %}>Teen (13-17 years)</option>
+                            <option value="adult" {% if user.age_group == 'adult' or not user.age_group %}selected{% endif %}>Adult (18+ years)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-update">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="{{ url_for('home') }}" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple form validation (optional)
+        document.querySelector('.profile-form').addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value.trim();
+            if (username.length < 3) {
+                e.preventDefault();
+                alert('Username must be at least 3 characters long');
+            }
+        });
+    </script>
+</body>
+</html>

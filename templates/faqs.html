@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - AutismCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-deep: #0A1F44;
+            --primary-dark: #12315E;
+            --primary: #1A4B8C;
+            --primary-light: #2E6AB3;
+            --accent: #4A90E2;
+            --accent-light: #7CB0F2;
+            --bg-deep: #0A1A2F;
+            --bg-dark: #0F2440;
+            --bg-medium: #1A3150;
+            --bg-card: #1F3A60;
+            --bg-sidebar: #0F1A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E0ECFF;
+            --text-soft: #B8D0F0;
+            --border-light: #2A4A7A;
+            --shadow-sm: 0 5px 20px rgba(0, 20, 50, 0.3);
+            --shadow-md: 0 10px 30px rgba(0, 20, 50, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 20, 50, 0.5);
+            --gradient-primary: linear-gradient(135deg, #0A1F44, #1A4B8C, #2E6AB3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Exact same as home.html */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 2px solid var(--border-light);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            font-size: 5rem;
+            color: var(--accent-light);
+            margin-bottom: 15px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            background: var(--bg-medium);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .logout-btn .menu-item {
+            color: #FF6B6B;
+        }
+
+        .logout-btn .menu-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .faq-header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .faq-header p {
+            color: var(--text-soft);
+            font-size: 1.1rem;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-medium);
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: faqFadeUp 0.8s ease-out forwards;
+        }
+
+        .faq-item:nth-child(1) { animation-delay: 0.2s; }
+        .faq-item:nth-child(2) { animation-delay: 0.3s; }
+        .faq-item:nth-child(3) { animation-delay: 0.4s; }
+        .faq-item:nth-child(4) { animation-delay: 0.5s; }
+        .faq-item:nth-child(5) { animation-delay: 0.6s; }
+
+        @keyframes faqFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            cursor: pointer;
+            background: rgba(74, 144, 226, 0.08);
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(74, 144, 226, 0.15);
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            margin: 0;
+        }
+
+        .faq-question i {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            transition: transform 0.4s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            background: var(--bg-dark);
+            transition: all 0.5s ease;
+            color: var(--text-soft);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+            transform: translateX(-8px);
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: relative; 
+                border-right: none; 
+                border-bottom: 2px solid var(--border-light);
+            }
+            .main-content { margin-left: 0; padding: 30px 20px; }
+            .faq-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar (same as home.html) -->
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-name">{{ user.username }}</div>
+                <div class="profile-email">{{ user.email }}</div>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="{{ url_for('home') }}" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{{ url_for('profile') }}" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{{ url_for('faqs') }}" class="menu-item active">
+                    <i class="fas fa-question-circle"></i>
+                    <span>FAQs</span>
+                </a>
+                <a href="{{ url_for('blog') }}" class="menu-item">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="{{ url_for('recommendations') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="{{ url_for('testimonials') }}" class="menu-item">
+                    <i class="fas fa-star"></i>
+                    <span>Testimonials</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="menu-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+                <a href="{{ url_for('chatbot') }}" class="menu-item">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbot</span>
+                </a>
+            </div>
+
+            <div class="logout-btn">
+                <a href="{{ url_for('logout') }}" class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="faq-container">
+                <div class="faq-header">
+                    <h1>Frequently Asked Questions</h1>
+                    <p>Find quick answers to common questions about AutismCare</p>
+                </div>
+
+                {% for faq in faqs %}
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>{{ faq.question }}</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="{{ url_for('home') }}" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // Optional: Close all FAQs when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.faq-question')) {
+                document.querySelectorAll('.faq-item.active').forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

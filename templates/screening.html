@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening - AutismCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0A1F44, #1A4B8C);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(15, 36, 64, 0.92);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFFFFF, #7CB0F2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(74, 144, 226, 0.2);
+            border: 1px solid #4A90E2;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(26, 49, 80, 0.8);
+            border-radius: 5px;
+            margin: 25px 0 35px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4A90E2, #7CB0F2);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 5px;
+        }
+
+        .question-card {
+            background: rgba(26, 49, 80, 0.75);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(42, 74, 122, 0.5);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 0.7s ease-out forwards;
+        }
+
+        .question-card:nth-child(1) { animation-delay: 0.1s; }
+        .question-card:nth-child(2) { animation-delay: 0.2s; }
+        .question-card:nth-child(3) { animation-delay: 0.3s; }
+        .question-card:nth-child(4) { animation-delay: 0.4s; }
+        .question-card:nth-child(5) { animation-delay: 0.5s; }
+        .question-card:nth-child(6) { animation-delay: 0.6s; }
+        .question-card:nth-child(7) { animation-delay: 0.7s; }
+        .question-card:nth-child(8) { animation-delay: 0.8s; }
+        .question-card:nth-child(9) { animation-delay: 0.9s; }
+        .question-card:nth-child(10) { animation-delay: 1.0s; }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.25);
+            border-color: #4A90E2;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #4A90E2;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        /* New option grid styles */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .option-card {
+            background: rgba(15, 36, 64, 0.6);
+            border: 2px solid #2A4A7A;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            border-color: #4A90E2;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            background: rgba(26, 49, 80, 0.9);
+        }
+
+        .option-card.selected {
+            background: linear-gradient(135deg, #1A4B8C, #2E6AB3);
+            border-color: #7CB0F2;
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+        }
+
+        .option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .option-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #7CB0F2;
+            transition: all 0.3s;
+        }
+
+        .option-card.selected .option-icon {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .option-label {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #B8D0F0;
+            transition: all 0.3s;
+        }
+
+        .option-card.selected .option-label {
+            color: white;
+        }
+
+        .option-value {
+            font-size: 0.8rem;
+            color: #8AA9D9;
+            margin-top: 4px;
+        }
+
+        .option-card.selected .option-value {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Legend for options */
+        .options-legend {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0 30px;
+            padding: 15px 20px;
+            background: rgba(10, 31, 68, 0.4);
+            border-radius: 50px;
+            border: 1px solid #2A4A7A;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #B8D0F0;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-color.never { background: #6c757d; }
+        .legend-color.rarely { background: #ffc107; }
+        .legend-color.sometimes { background: #17a2b8; }
+        .legend-color.often { background: #fd7e14; }
+        .legend-color.always { background: #28a745; }
+
+        .demographics {
+            background: rgba(26, 49, 80, 0.75);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 35px 0;
+            border: 1px solid rgba(42, 74, 122, 0.5);
+        }
+
+        .demographics h3 {
+            margin-bottom: 25px;
+            color: white;
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #B8D0F0;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #0F2440;
+            border: 2px solid #2A4A7A;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .age-hint {
+            font-size: 0.9rem;
+            color: #7CB0F2;
+            margin-top: 8px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1A4B8C, #2E6AB3);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.45);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-submit i {
+            margin-right: 12px;
+        }
+
+        .loader {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-submit.loading .btn-text {
+            opacity: 0;
+        }
+
+        .btn-submit.loading .loader {
+            display: block;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #B8D0F0;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+            transform: translateX(-8px);
+        }
+
+        .error-message {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #ffcccc;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 25px; }
+            .option-grid { grid-template-columns: 1fr; gap: 8px; }
+            .header h1 { font-size: 2.2rem; }
+            .options-legend { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            {% set icons = {'child': 'fa-child', 'teen': 'fa-user-graduate', 'adult': 'fa-user'} %}
+            {% set titles = {'child': 'CHILD', 'teen': 'TEEN', 'adult': 'ADULT'} %}
+            {% set ranges = {'child': '1-12 years', 'teen': '13-17 years', 'adult': '18+ years'} %}
+            
+            <span class="badge">
+                <i class="fas {{ icons[age_group] }}"></i> {{ titles[age_group] }} SCREENING ({{ ranges[age_group] }})
+            </span>
+            <h1>{{ titles[age_group] }} Autism Screening</h1>
+            <p>
+                {% if age_group == 'child' %}
+                    Answer based on your child's usual behavior
+                {% elif age_group == 'teen' %}
+                    Answer honestly about your usual feelings & behaviors
+                {% else %}
+                    Answer honestly about your typical experiences
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Options Legend -->
+        <div class="options-legend">
+            <div class="legend-item"><span class="legend-color never"></span> Never (0%)</div>
+            <div class="legend-item"><span class="legend-color rarely"></span> Rarely (1-25%)</div>
+            <div class="legend-item"><span class="legend-color sometimes"></span> Sometimes (26-50%)</div>
+            <div class="legend-item"><span class="legend-color often"></span> Often (51-75%)</div>
+            <div class="legend-item"><span class="legend-color always"></span> Always (76-100%)</div>
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            <i class="fas fa-exclamation-circle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form method="POST" id="screeningForm" onsubmit="return validateAndSubmit()">
+            {% for i in range(10) %}
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">{{ i+1 }}</span>
+                    {{ questions[i] }}
+                </div>
+                
+                <!-- 5-option grid instead of radio buttons -->
+                <div class="option-grid" id="q{{ i+1 }}_grid">
+                    <!-- Never (0) -->
+                    <label class="option-card" onclick="selectOption('q{{ i+1 }}', 0, this)">
+                        <input type="radio" name="q{{ i+1 }}" value="0" required style="display: none;">
+                        <div class="option-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="option-label">Never</div>
+                        <div class="option-value">0%</div>
+                    </label>
+                    
+                    <!-- Rarely (1) -->
+                    <label class="option-card" onclick="selectOption('q{{ i+1 }}', 1, this)">
+                        <input type="radio" name="q{{ i+1 }}" value="1" required style="display: none;">
+                        <div class="option-icon"><i class="fas fa-minus-circle"></i></div>
+                        <div class="option-label">Rarely</div>
+                        <div class="option-value">1-25%</div>
+                    </label>
+                    
+                    <!-- Sometimes (2) -->
+                    <label class="option-card" onclick="selectOption('q{{ i+1 }}', 2, this)">
+                        <input type="radio" name="q{{ i+1 }}" value="2" required style="display: none;">
+                        <div class="option-icon"><i class="fas fa-adjust"></i></div>
+                        <div class="option-label">Sometimes</div>
+                        <div class="option-value">26-50%</div>
+                    </label>
+                    
+                    <!-- Often (3) -->
+                    <label class="option-card" onclick="selectOption('q{{ i+1 }}', 3, this)">
+                        <input type="radio" name="q{{ i+1 }}" value="3" required style="display: none;">
+                        <div class="option-icon"><i class="fas fa-plus-circle"></i></div>
+                        <div class="option-label">Often</div>
+                        <div class="option-value">51-75%</div>
+                    </label>
+                    
+                    <!-- Always (4) -->
+                    <label class="option-card" onclick="selectOption('q{{ i+1 }}', 4, this)">
+                        <input type="radio" name="q{{ i+1 }}" value="4" required style="display: none;">
+                        <div class="option-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="option-label">Always</div>
+                        <div class="option-value">76-100%</div>
+                    </label>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="demographics">
+                <h3><i class="fas {{ icons[age_group] }}"></i> 
+                    {% if age_group == 'child' %}Child's{% else %}Your{% endif %} Information
+                </h3>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Age:</label>
+                    <input type="number" name="age" min="{% if age_group == 'child' %}1{% elif age_group == 'teen' %}13{% else %}18{% endif %}" 
+                           max="{% if age_group == 'child' %}12{% elif age_group == 'teen' %}17{% else %}100{% endif %}" 
+                           step="0.1" required placeholder="e.g., 4.5">
+                    <div class="age-hint">
+                        Age must be {% if age_group == 'child' %}1–12{% elif age_group == 'teen' %}13–17{% else %}18+{% endif %} years
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Sex:</label>
+                    <select name="sex" required>
+                        <option value="">Select</option>
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-baby"></i> Jaundice at birth?</label>
+                    <select name="jaundice" required>
+                        <option value="">Select</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Family history of ASD?</label>
+                    <select name="family" required>
+                        <option value="">Select</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="btn-text"><i class="fas fa-brain"></i> Analyze with AI</span>
+                <span class="loader"><i class="fas fa-spinner fa-spin"></i> Analyzing...</span>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 25px;">
+            <a href="{{ url_for('home') }}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let answeredCount = 0;
+        const totalQuestions = 10;
+
+        function selectOption(questionName, value, element) {
+            // Get all option cards for this question
+            const grid = document.getElementById(questionName + '_grid');
+            const cards = grid.querySelectorAll('.option-card');
+            
+            // Remove selected class from all cards in this question
+            cards.forEach(card => card.classList.remove('selected'));
+            
+            // Add selected class to clicked card
+            element.classList.add('selected');
+            
+            // Check the corresponding radio button
+            const radio = element.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+            }
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function updateProgress() {
+            // Count how many questions have a selected option
+            let answered = 0;
+            for (let i = 1; i <= totalQuestions; i++) {
+                const grid = document.getElementById('q' + i + '_grid');
+                if (grid) {
+                    const selected = grid.querySelector('.option-card.selected');
+                    if (selected) {
+                        answered++;
+                    }
+                }
+            }
+            answeredCount = answered;
+            const progress = (answeredCount / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function validateAndSubmit() {
+            // Check all questions answered
+            if (answeredCount < totalQuestions) {
+                alert(`Please answer all ${totalQuestions} questions (${answeredCount} answered)`);
+                return false;
+            }
+
+            // Age validation
+            const ageInput = document.querySelector('input[name="age"]');
+            const age = parseFloat(ageInput.value);
+            const ageGroup = "{{ age_group }}";
+
+            if (isNaN(age)) {
+                alert('Please enter a valid age');
+                return false;
+            }
+
+            if (ageGroup === 'child' && (age < 1 || age > 12)) {
+                alert('Child age must be between 1 and 12 years');
+                return false;
+            }
+            if (ageGroup === 'teen' && (age < 13 || age > 17)) {
+                alert('Teen age must be between 13 and 17 years');
+                return false;
+            }
+            if (ageGroup === 'adult' && age < 18) {
+                alert('Adult age must be 18 years or above');
+                return false;
+            }
+
+            // Demographics check
+            const requiredSelects = document.querySelectorAll('.demographics select[required]');
+            for (let select of requiredSelects) {
+                if (!select.value) {
+                    alert('Please fill all required information');
+                    return false;
+                }
+            }
+
+            // Show loading
+            const btn = document.getElementById('submitBtn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            return true;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
